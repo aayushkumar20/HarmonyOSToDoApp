@@ -328,11 +328,16 @@ struct TaskRowView {
 @Component
 struct FloatingAnimalsOverlay {
   @State yOffset: number = 0;
+  private floatTimer: number = -1;
   
-  aboutToAppear() {
-    setInterval(() => {
+  aboutToAppear(): void {
+    this.floatTimer = setInterval(() => {
       this.yOffset = this.yOffset === 0 ? -15 : 0;
     }, 2000);
+  }
+
+  aboutToDisappear(): void {
+    clearInterval(this.floatTimer);
   }
 
   build() {
@@ -350,14 +355,21 @@ struct FloatingAnimalsOverlay {
 struct FloatingBotsOverlay {
   @State yOffset: number = 0;
   @State scanlineY: number = -100;
+  private floatTimer: number = -1;
+  private scanlineTimer: number = -1;
 
-  aboutToAppear() {
-    setInterval(() => {
+  aboutToAppear(): void {
+    this.floatTimer = setInterval(() => {
       this.yOffset = this.yOffset === 0 ? -15 : 0;
     }, 2000);
-    setInterval(() => {
+    this.scanlineTimer = setInterval(() => {
       this.scanlineY = this.scanlineY > 1000 ? -100 : this.scanlineY + 10;
     }, 50);
+  }
+
+  aboutToDisappear(): void {
+    clearInterval(this.floatTimer);
+    clearInterval(this.scanlineTimer);
   }
 
   build() {
